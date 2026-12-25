@@ -1,0 +1,124 @@
+==============================================================================
+                 CyberShield XDR - ONE-CLICK INSTALLER
+==============================================================================
+
+                    🎯 EASIEST WAY TO INSTALL 🎯
+
+==============================================================================
+                              HOW TO INSTALL
+==============================================================================
+
+STEP 1: Right-click this file:
+        📄 INSTALL_CYBERSHIELD.bat
+
+STEP 2: Select:
+        "Run as administrator"
+
+STEP 3: Wait 2-3 minutes
+
+STEP 4: Click "Yes" to launch
+
+DONE! ✅
+
+==============================================================================
+                         WHAT IT DOES AUTOMATICALLY
+==============================================================================
+
+✅ Checks admin rights
+✅ Checks for Python
+✅ Builds the application (if needed)
+✅ Installs to Program Files
+✅ Creates Desktop shortcut
+✅ Creates Start Menu shortcut
+✅ Registers in Windows Add/Remove Programs
+✅ Ready to use!
+
+==============================================================================
+                              NO STEPS NEEDED
+==============================================================================
+
+You DON'T need to:
+  ❌ Run build.bat first
+  ❌ Install Python yourself (it checks automatically)
+  ❌ Run separate install script
+  ❌ Create shortcuts manually
+  ❌ Configure anything
+
+The ONE-CLICK installer does EVERYTHING automatically!
+
+==============================================================================
+                              REQUIREMENTS
+==============================================================================
+
+✓ Windows 10 or 11 (64-bit)
+✓ Administrator rights
+✓ Python 3.11 or 3.12 (installer will tell you if missing)
+
+==============================================================================
+                           WHAT HAPPENS DURING INSTALL
+==============================================================================
+
+You'll see:
+
+[1/5] Admin rights: OK
+[2/5] Checking for existing build...
+      No existing build found - will build now
+
+[3/5] Checking Python installation...
+      Python 3.12.x found: OK
+
+[4/5] Building CyberShield XDR...
+      This will take 2-3 minutes. Please wait...
+      ----------------------------------------
+      Building executable...
+      ----------------------------------------
+      Build completed successfully!
+
+[5/5] Installing CyberShield XDR...
+      Creating directory: C:\Program Files\CyberShield
+      Copying application files...
+      Shortcuts created: Desktop + Start Menu
+      Registered in Windows: OK
+
+========================================
+Installation Completed Successfully!
+========================================
+
+Launch CyberShield XDR now? (y/n): _
+
+==============================================================================
+                              AFTER INSTALLATION
+==============================================================================
+
+Launch CyberShield XDR from:
+  • Desktop shortcut: "CyberShield XDR"
+  • Start Menu: Search "CyberShield"
+  • Direct: C:\Program Files\CyberShield\CyberShield.exe --demo
+
+Uninstall from:
+  • Settings > Apps > Installed apps > CyberShield XDR
+
+==============================================================================
+                              TROUBLESHOOTING
+==============================================================================
+
+"Python not found":
+  → Download from: https://www.python.org/downloads/
+  → Install Python 3.11 or 3.12
+  → Check "Add Python to PATH"
+  → Run installer again
+
+Build takes long time:
+  → This is normal (2-3 minutes)
+  → Don't close the window!
+
+Already built but want to reinstall:
+  → Just run INSTALL_CYBERSHIELD.bat again
+  → It will skip the build step and go straight to install
+
+==============================================================================
+
+                    🚀 JUST RUN: INSTALL_CYBERSHIELD.bat 🚀
+                         (Right-click → Run as administrator)
+
+==============================================================================

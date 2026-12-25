@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CyberShield XDR</title>
+<style>
+:root{
+  --ground:#e8edf0; --panel:#ffffff; --ink:#14212b; --muted:#5a6b77; --rule:#c8d2d9;
+  --teal:#0b6e6e; --teal-soft:#d7ecec;
+  --low:#4f8a6b; --med:#b8901a; --high:#d2691e; --crit:#b3261e;
+  --serif:"Iowan Old Style","Charter","Palatino Linotype",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --ground:#0e181e; --panel:#15232b; --ink:#e4ecf0; --muted:#8fa3af; --rule:#29404c;
+         --teal:#4fc1bd; --teal-soft:#16363a; --low:#6fbf94; --med:#e0b43c; --high:#f0873f; --crit:#ff6b60; }
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:14px/1.45 var(--sans)}
+header{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:baseline;padding:18px 28px 14px;border-bottom:1px solid var(--rule)}
+h1{font:600 26px/1 var(--serif);margin:0;letter-spacing:.2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--rule);padding:3px 10px;border-radius:99px;font-size:12.5px;background:var(--panel)}
+.chip b{font-weight:600}
+.chip.live{border-color:var(--crit);color:var(--crit)}
+.chip.safe{border-color:var(--teal);color:var(--teal)}
+main{display:grid;grid-template-columns:minmax(0,2fr) minmax(280px,1fr);gap:20px;padding:20px 28px 40px;max-width:1500px;margin:0 auto}
+@media (max-width:980px){main{grid-template-columns:1fr;padding:16px}}
+section{background:var(--panel);border:1px solid var(--rule);border-radius:4px;padding:14px 16px;min-width:0}
+h2{font:600 17px/1.2 var(--serif);margin:0 0 4px}
+.sub{color:var(--muted);font-size:12.5px;margin:0 0 10px}
+.stack{display:grid;gap:20px;align-content:start}
+/* timeline */
+#tl{width:100%;height:190px;display:block}
+#tl text{font:11px var(--sans);fill:var(--muted)}
+#tl .lane{stroke:var(--rule)}
+#tl .mark{cursor:pointer}
+#tl .mark:focus{outline:none;stroke:var(--ink);stroke-width:2}
+#tl .link{stroke:var(--crit);stroke-width:1.5;stroke-dasharray:4 3;fill:none}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin-top:6px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+/* table */
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;font-weight:600;color:var(--muted);border-bottom:1px solid var(--rule);padding:6px 8px;white-space:nowrap}
+td{padding:7px 8px;border-bottom:1px solid var(--rule);vertical-align:middle}
+tbody tr{cursor:pointer}
+td:nth-child(2),td:nth-child(1){white-space:nowrap}
+tbody tr:hover,tbody tr:focus{background:var(--teal-soft);outline:none}
+tbody tr.sel{background:var(--teal-soft);box-shadow:inset 3px 0 0 var(--teal)}
+.pill{display:inline-block;min-width:62px;text-align:center;padding:1px 8px;border-radius:3px;font-weight:600;font-size:12px;color:#fff}
+.pill.Low{background:var(--low)} .pill.Medium{background:var(--med)} .pill.High{background:var(--high)} .pill.Critical{background:var(--crit)}
+.bar{display:inline-block;width:56px;height:6px;background:var(--rule);vertical-align:middle;margin-right:6px;border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%}
+.mono{font-family:ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;font-size:12.5px}
+.muted{color:var(--muted)}
+.empty{padding:22px 4px;color:var(--muted)}
+/* detail */
+dl{margin:8px 0 0;display:grid;grid-template-columns:auto 1fr;gap:5px 12px}
+dt{color:var(--muted)} dd{margin:0;min-width:0;overflow-wrap:anywhere}
+.terms{display:flex;height:10px;margin:6px 0 2px;border-radius:2px;overflow:hidden;background:var(--rule)}
+.terms i{display:block;height:100%}
+.cve{border-top:1px solid var(--rule);padding:6px 0}
+.tag{font-size:11.5px;border:1px solid var(--crit);color:var(--crit);padding:0 5px;border-radius:3px;margin-left:6px}
+/* responses */
+ul.log{list-style:none;margin:0;padding:0;max-height:260px;overflow:auto}
+ul.log li{padding:6px 0;border-bottom:1px solid var(--rule)}
+button{font:inherit;padding:6px 10px;border:1px solid var(--teal);background:transparent;color:var(--teal);border-radius:4px;cursor:pointer;text-align:left}
+button:hover{background:var(--teal-soft)}
+button:focus-visible,tbody tr:focus-visible,.mark:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+.sim{display:grid;gap:8px}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:4px 16px}
+.kpis div{display:flex;justify-content:space-between;border-bottom:1px solid var(--rule);padding:4px 0}
+.kpis b{font-family:var(--serif);font-size:16px}
+.warn{color:var(--crit)}
+a{color:var(--teal)}
+</style>
+</head>
+<body>
+<header>
+  <h1>CyberShield XDR</h1>
+  <div class="chips" id="chips"></div>
+</header>
+<main>
+  <div class="stack">
+    <section aria-labelledby="h-tl">
+      <h2 id="h-tl">Correlation timeline</h2>
+      <p class="sub">Zooms to recent activity (up to 10 minutes). A dashed link joins a network event and a host event that fell within the correlation window, which makes both Critical.</p>
+      <svg id="tl" role="img" aria-label="Timeline of network and host events"></svg>
+      <div class="legend">
+        <span><span class="dot" style="background:var(--low)"></span>Low</span>
+        <span><span class="dot" style="background:var(--med)"></span>Medium</span>
+        <span><span class="dot" style="background:var(--high)"></span>High</span>
+        <span><span class="dot" style="background:var(--crit)"></span>Critical</span>
+        <span>Marker size shows risk score.</span>
+      </div>
+    </section>
+    <section aria-labelledby="h-ev">
+      <h2 id="h-ev">Events</h2>
+      <p class="sub">Newest first. Select an event to see why it scored the way it did. <a href="/api/export/events.csv">Download CSV</a></p>
+      <div class="tablewrap">
+      <table>
+        <thead><tr><th>Time</th><th>Risk</th><th>Detection</th><th>Source</th><th>Vulnerabilities</th><th>Response</th></tr></thead>
+        <tbody id="rows"></tbody>
+      </table>
+      <div id="empty" class="empty" hidden></div>
+      </div>
+    </section>
+  </div>
+  <div class="stack">
+    <section aria-labelledby="h-sel">
+      <h2 id="h-sel">Selected event</h2>
+      <div id="detail" class="muted">Select an event in the timeline or table.</div>
+    </section>
+    <section aria-labelledby="h-sum">
+      <h2 id="h-sum">Summary</h2>
+      <div class="kpis" id="kpis"></div>
+    </section>
+    <section aria-labelledby="h-act">
+      <h2 id="h-act">Response log</h2>
+      <p class="sub">Every decision is recorded, including the ones that did nothing.</p>
+      <ul class="log" id="acts"></ul>
+    </section>
+    <section id="simbox" aria-labelledby="h-sim" hidden>
+      <h2 id="h-sim">Run a scenario</h2>
+      <p class="sub">Feeds synthetic traffic through the real detectors. Nothing leaves this machine.</p>
+      <div class="sim" id="sim"></div>
+    </section>
+  </div>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const BAND = {Low:"var(--low)", Medium:"var(--med)", High:"var(--high)", Critical:"var(--crit)"};
+const MAX_WINDOW = 600; // never show more than 10 minutes
+let state = {events:[], actions:[], status:null, selected:null, csrfToken:null};
+
+function el(tag, attrs, ...kids){
+  const n = document.createElement(tag);
+  for (const [k,v] of Object.entries(attrs||{})){
+    if (k==="class") n.className=v; else if (k==="text") n.textContent=v; else n.setAttribute(k,v);
+  }
+  for (const k of kids) n.append(k && k.nodeType ? k : document.createTextNode(k ?? ""));
+  return n;
+}
+function svg(tag, attrs){
+  const n = document.createElementNS("http://www.w3.org/2000/svg", tag);
+  for (const [k,v] of Object.entries(attrs||{})) n.setAttribute(k,v);
+  return n;
+}
+const fmt = ts => new Date(ts*1000).toLocaleTimeString([], {hour12:false});
+const KIND = {PORT_SCAN:"Port scan", DDOS:"Flood", MALICIOUS_PROC:"Malicious process", CRYPTOMINING:"Cryptomining load"};
+
+async function j(url, opts){ const r = await fetch(url, opts); if(!r.ok) throw new Error(url+" "+r.status); return r.json(); }
+
+async function fetchCsrfToken(){
+  try{
+    const data = await j("/api/csrf-token");
+    state.csrfToken = data.csrf_token;
+  }catch(e){ console.error("Failed to fetch CSRF token:", e); }
+}
+
+async function refresh(){
+  try{
+    const [status, events, actions] = await Promise.all([j("/api/status"), j("/api/events?limit=150"), j("/api/actions?limit=40")]);
+    state = {...state, status, events, actions};
+    render();
+  }catch(e){ $("chips").replaceChildren(el("span",{class:"chip warn",text:"Cannot reach the CyberShield server"})); }
+}
+
+function render(){ renderChips(); renderTimeline(); renderRows(); renderDetail(); renderKpis(); renderActs(); renderSim(); }
+
+function renderChips(){
+  const s = state.status, c = $("chips");
+  const mode = s.mode === "live" ? el("span",{class:"chip live"}, el("b",{text:"Live capture"})) : el("span",{class:"chip"}, el("b",{text:"Simulation"}));
+  const dry = s.dry_run ? el("span",{class:"chip safe",text:"Dry-run: no action is taken"}) : el("span",{class:"chip live"}, el("b",{text:"Active response ON"}));
+  c.replaceChildren(mode, dry,
+    el("span",{class:"chip",text:"CVE data: "+(s.cve_mode==="online"?"NVD, EPSS, KEV (live)":"bundled sample")}),
+    el("span",{class:"chip",text:"Correlation window "+s.tau_s+" s"}),
+    el("span",{class:"chip",text:"Respond at risk ≥ "+s.response_threshold}));
+  if (s.engine_error) c.append(el("span",{class:"chip warn",text:"Engine error: "+s.engine_error}));
+  (s.sensor_errors||[]).forEach(m => c.append(el("span",{class:"chip warn",text:m})));
+}
+
+function renderTimeline(){
+  const s = $("tl"); s.replaceChildren();
+  const W = s.clientWidth || 700, H = 190, padL = 62, padR = 14;
+  s.setAttribute("viewBox", `0 0 ${W} ${H}`);
+  const now = state.status.now;
+  const recent = state.events.filter(e => e.ts >= now - MAX_WINDOW);
+  const span = recent.length ? now - Math.min(...recent.map(e => e.ts)) : 0;
+  const WINDOW = Math.max(60, Math.min(MAX_WINDOW, span * 1.15 + 5));   // zoom to the activity
+  const t0 = now - WINDOW;
+  const x = ts => padL + (ts - t0) / WINDOW * (W - padL - padR);
+  const laneY = {network: 52, host: 126};
+  for (const [d,y] of Object.entries(laneY)){
+    s.append(svg("line",{class:"lane",x1:padL,x2:W-padR,y1:y,y2:y}));
+    const t = svg("text",{x:6,y:y+4}); t.textContent = d==="network" ? "Network" : "Host"; s.append(t);
+  }
+  const step = WINDOW <= 120 ? 30 : WINDOW <= 300 ? 60 : 120;       // tick spacing in seconds
+  for (let off=0; off<=WINDOW-step*0.4; off+=step){
+    const xx = x(now - off);
+    s.append(svg("line",{class:"lane",x1:xx,x2:xx,y1:H-30,y2:H-24}));
+    const t = svg("text",{x:xx,y:H-8,"text-anchor":"middle"});
+    t.textContent = off===0 ? "now" : (step<60 ? "-"+off+" s" : "-"+(off/60)+" min"); s.append(t);
+  }
+  const evs = state.events.filter(e => e.ts >= t0).sort((a,b)=>a.ts-b.ts);
+  const byId = Object.fromEntries(evs.map(e => [e.id, e]));
+  const done = new Set();
+  for (const e of evs){            // links first, so markers sit on top
+    for (const o of e.correlated_with){
+      const k = [e.id,o].sort().join("|"); if (done.has(k) || !byId[o]) continue; done.add(k);
+      const a = byId[e.id], b = byId[o];
+      s.append(svg("path",{class:"link", d:`M${x(a.ts)},${laneY[a.domain]} C${x(a.ts)},89 ${x(b.ts)},89 ${x(b.ts)},${laneY[b.domain]}`}));
+    }
+  }
+  for (const e of evs){
+    const r = 5 + e.risk * 8;
+    const c = svg("circle",{class:"mark",cx:x(e.ts),cy:laneY[e.domain],r:r,fill:BAND[e.band],tabindex:0,
+      role:"button","aria-label":`${KIND[e.kind]} from ${e.source}, risk ${e.risk}, at ${fmt(e.ts)}`});
+    if (state.selected === e.id){ c.setAttribute("stroke","var(--ink)"); c.setAttribute("stroke-width","2.5"); }
+    const title = svg("title"); title.textContent = `${KIND[e.kind]}  ${e.source}  risk ${e.risk}`; c.append(title);
+    c.addEventListener("click", () => select(e.id));
+    c.addEventListener("keydown", ev => { if (ev.key==="Enter"||ev.key===" "){ ev.preventDefault(); select(e.id); }});
+    s.append(c);
+  }
+  if (!evs.length){
+    const t = svg("text",{x:W/2,y:92,"text-anchor":"middle"}); t.textContent = "No events in the last 10 minutes"; s.append(t);
+  }
+}
+
+function renderRows(){
+  const body = $("rows"); body.replaceChildren();
+  $("empty").hidden = state.events.length > 0;
+  if (!state.events.length)
+    $("empty").textContent = state.status.mode === "simulate"
+      ? "No events yet. Simulated attacks arrive every few seconds, or run one from “Run a scenario”."
+      : "No detections yet. CyberShield is watching network traffic and running processes.";
+  for (const e of state.events){
+    const tr = el("tr",{tabindex:0, class: e.id===state.selected?"sel":""});
+    const cves = e.cves.length ? e.cves.slice(0,2).map(c=>c.cve_id).join(", ") + (e.cves.length>2?` +${e.cves.length-2}`:"") : (e.enrichment==="unavailable" ? "lookup unavailable" : "none matched");
+    tr.append(
+      el("td",{class:"mono muted",text:fmt(e.ts)}),
+      el("td",{}, el("span",{class:"pill "+e.band,text:e.band}), " ", el("span",{class:"mono",text:e.risk.toFixed(2)})),
+      el("td",{text:KIND[e.kind] + (e.level==="Critical" ? " (corroborated)" : "")}),
+      el("td",{class:"mono",text:e.source}),
+      el("td",{class:"mono",text:cves}),
+      el("td",{text:e.action==="none" ? "-" : e.action}));
+    tr.addEventListener("click", () => select(e.id));
+    tr.addEventListener("keydown", ev => { if (ev.key==="Enter"){ select(e.id); }});
+    body.append(tr);
+  }
+}
+
+function select(id){ state.selected = id; renderTimeline(); renderRows(); renderDetail(); }
+
+function renderDetail(){
+  const box = $("detail"); box.replaceChildren();
+  const e = state.events.find(v => v.id === state.selected);
+  if (!e){ box.className="muted"; box.textContent="Select an event in the timeline or table."; return; }
+  box.className="";
+  const b = e.breakdown || {};
+  box.append(el("div",{}, el("span",{class:"pill "+e.band,text:e.band}), " ", el("b",{text:` risk ${e.risk.toFixed(2)}`}), el("span",{class:"muted",text:"  "+fmt(e.ts)})));
+  const dl = el("dl");
+  const add = (k,v) => { dl.append(el("dt",{text:k}), el("dd",{}, v)); };
+  add("Detection", KIND[e.kind]); add("Source", el("span",{class:"mono",text:e.source}));
+  add("Evidence", Object.entries(e.detail).filter(([k])=>k!=="ports").map(([k,v])=>`${k}: ${v}`).join(" · ") || "-");
+  add("Correlation", e.correlated_with.length ? `Corroborated by ${e.correlated_with.length} event(s) from the other domain` : "Single-domain event");
+  add("Software", e.software.length ? e.software.join(", ") : "none identified");
+  add("Response", e.action==="none" ? "-" : `${e.action}${e.action_detail ? ": "+e.action_detail : ""}`);
+  box.append(dl);
+  if (b.terms){
+    const [c,v,p,k] = b.terms, tot = Math.max(1, c+v+p+k);
+    const bar = el("div",{class:"terms", role:"img","aria-label":"Score composition"});
+    [[c,"var(--teal)"],[v,"var(--high)"],[p,"var(--med)"],[k,"var(--crit)"]].forEach(([n,col]) => { const i = el("i"); i.style.width = (n/tot*100)+"%"; i.style.background = col; bar.append(i); });
+    box.append(el("p",{class:"sub",style:"margin:10px 0 0"},"How the score is built (worst CVE: "+b.cve+")"), bar,
+      el("div",{class:"sub"}, `Correlation ${c} · CVSS ${v} · EPSS ${p} · Known exploited ${k}`));
+  } else if (b.note){ box.append(el("p",{class:"sub",style:"margin-top:10px",text:b.note})); }
+  for (const c of e.cves){
+    const row = el("div",{class:"cve"}, el("b",{class:"mono",text:c.cve_id}));
+    if (c.kev) row.append(el("span",{class:"tag",text:"known exploited"}));
+    row.append(el("div",{class:"muted",text:`CVSS ${c.cvss ?? "n/a"}${c.severity? " ("+c.severity+")":""} · EPSS ${c.epss!=null? c.epss : "n/a"}`}));
+    if (c.description) row.append(el("div",{text:c.description}));
+    box.append(row);
+  }
+}
+
+function renderKpis(){
+  const ev = state.events, k = $("kpis"); k.replaceChildren();
+  const n = f => ev.filter(f).length;
+  [["Events", ev.length], ["Critical", n(e=>e.band==="Critical")], ["High", n(e=>e.band==="High")],
+   ["Corroborated", n(e=>e.level==="Critical")], ["With CVE match", n(e=>e.cves.length>0)],
+   ["Acted on", n(e=>["blocked","terminated"].includes(e.action))],
+   ["Dry-run", n(e=>e.action==="dry-run")], ["Skipped", n(e=>e.action==="skipped")]]
+   .forEach(([l,v]) => k.append(el("div",{}, el("span",{text:l}), el("b",{text:v}))));
+}
+
+function renderActs(){
+  const u = $("acts"); u.replaceChildren();
+  if (!state.actions.length){ u.append(el("li",{class:"muted",text:"No decisions recorded yet."})); return; }
+  for (const a of state.actions)
+    u.append(el("li",{}, el("span",{class:"mono muted",text:fmt(a.ts)+"  "}), el("b",{text:a.action}), " ", el("span",{class:"mono",text:a.target}), el("div",{class:"muted",text:a.message})));
+}
+
+function renderSim(){
+  const sc = state.status.scenarios || {}, box = $("simbox");
+  box.hidden = Object.keys(sc).length === 0;
+  if (box.hidden || $("sim").children.length) return;
+  for (const [name, label] of Object.entries(sc)){
+    const b = el("button",{text:label});
+    b.addEventListener("click", async () => { 
+      b.disabled = true; 
+      try{ 
+        await j("/api/simulate/"+name,{
+          method:"POST",
+          headers:{"X-CSRF-Token": state.csrfToken}
+        }); 
+        await refresh(); 
+      } finally { b.disabled = false; } 
+    });
+    $("sim").append(b);
+  }
+}
+
+window.addEventListener("resize", () => state.status && renderTimeline());
+fetchCsrfToken().then(() => { refresh(); setInterval(refresh, 2000); });
+</script>
+</body>
+</html>

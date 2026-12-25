@@ -1,0 +1,6 @@
+flask>=3.0
+psutil>=5.9
+requests>=2.31
+scapy>=2.5        # only needed for --live network capture
+pytest>=8.0       # only needed to run the tests
+pywebview>=5.0.0

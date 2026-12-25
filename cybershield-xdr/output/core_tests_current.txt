@@ -1,0 +1,39 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.4, pytest-9.2.0, pluggy-1.7.0 -- C:\Program Files\Python312\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\LENOVO\Downloads\cybershield-xdr (2)\cybershield-xdr
+collecting ... collected 31 items
+
+tests/test_session_login.py::test_no_login_gets_403 PASSED               [  3%]
+tests/test_session_login.py::test_reused_code_fails PASSED               [  6%]
+tests/test_session_login.py::test_expired_code_fails PASSED              [  9%]
+tests/test_session_login.py::test_logged_in_session_with_csrf_succeeds PASSED [ 12%]
+tests/test_session_login.py::test_wrong_csrf_with_valid_session_fails PASSED [ 16%]
+tests/test_correlation_risk.py::test_cross_domain_pair_is_critical_and_linked PASSED [ 19%]
+tests/test_correlation_risk.py::test_same_domain_does_not_corroborate PASSED [ 22%]
+tests/test_correlation_risk.py::test_outside_tau_stays_medium PASSED     [ 25%]
+tests/test_correlation_risk.py::test_score_formula PASSED                [ 29%]
+tests/test_correlation_risk.py::test_worst_cve_wins PASSED               [ 32%]
+tests/test_correlation_risk.py::test_bands PASSED                        [ 35%]
+tests/test_correlation_risk.py::test_degraded_modes PASSED               [ 38%]
+tests/test_detectors.py::test_port_scan_detected PASSED                  [ 41%]
+tests/test_detectors.py::test_few_ports_is_benign PASSED                 [ 45%]
+tests/test_detectors.py::test_scan_spread_beyond_window_is_not_a_scan PASSED [ 48%]
+tests/test_detectors.py::test_flood_detected_and_deduplicated PASSED     [ 51%]
+tests/test_detectors.py::test_malicious_process_and_allowlist PASSED     [ 54%]
+tests/test_detectors.py::test_cpu_requires_sustained_load PASSED         [ 58%]
+tests/test_detectors.py::test_sustained_cpu_detected PASSED              [ 61%]
+tests/test_detectors.py::test_software_resolution_needs_a_version PASSED [ 64%]
+tests/test_detectors.py::test_local_addresses_include_loopback PASSED    [ 67%]
+tests/test_detectors.py::test_windows_idle_process_is_not_cryptomining PASSED [ 70%]
+tests/test_detectors.py::test_defender_and_virtualbox_are_allowlisted PASSED [ 74%]
+tests/test_detectors.py::test_allowlist_ignores_spaces_in_names PASSED   [ 77%]
+tests/test_detectors.py::test_cpu_rule_skips_system_folders_but_not_user_folders PASSED [ 80%]
+tests/test_detectors.py::test_blocklist_name_is_flagged_even_in_a_system_folder PASSED [ 83%]
+tests/test_detectors.py::test_allowlist_name_in_trusted_path_is_suppressed PASSED [ 87%]
+tests/test_detectors.py::test_allowlist_name_in_untrusted_path_is_flagged PASSED [ 90%]
+tests/test_detectors.py::test_allowlist_python_in_program_files_is_suppressed PASSED [ 93%]
+tests/test_detectors.py::test_allowlist_python_in_temp_is_flagged PASSED [ 96%]
+tests/test_detectors.py::test_connection_tracker_prune_removes_old_entries PASSED [100%]
+
+============================= 31 passed in 1.85s ==============================

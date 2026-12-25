@@ -1,0 +1,13 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.4, pytest-9.2.0, pluggy-1.7.0 -- C:\Program Files\Python312\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\LENOVO\Downloads\cybershield-xdr (2)\cybershield-xdr
+collecting ... collected 5 items
+
+tests/test_session_login.py::test_no_login_gets_403 PASSED               [ 20%]
+tests/test_session_login.py::test_reused_code_fails PASSED               [ 40%]
+tests/test_session_login.py::test_expired_code_fails PASSED              [ 60%]
+tests/test_session_login.py::test_logged_in_session_with_csrf_succeeds PASSED [ 80%]
+tests/test_session_login.py::test_wrong_csrf_with_valid_session_fails PASSED [100%]
+
+============================== 5 passed in 0.70s ==============================

@@ -1,0 +1,63 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.4, pytest-9.2.0, pluggy-1.7.0
+rootdir: C:\Users\LENOVO\Downloads\cybershield-xdr (2)\cybershield-xdr
+collected 125 items
+
+tests\test_async_enrichment.py ..                                        [  1%]
+tests\test_auth.py ........                                              [  8%]
+tests\test_correlation_risk.py .......                                   [ 13%]
+tests\test_cve.py ..........                                             [ 21%]
+tests\test_dashboard_auth.py .....                                       [ 25%]
+tests\test_detectors.py ...................                              [ 40%]
+tests\test_engine_dashboard.py ...........                               [ 49%]
+tests\test_host_macos_paths.py FFFFF..                                   [ 55%]
+tests\test_network_reply_filter.py .............                         [ 65%]
+tests\test_notify.py .........                                           [ 72%]
+tests\test_paths.py ..............                                       [ 84%]
+tests\test_response.py ...............                                   [ 96%]
+tests\test_session_login.py .F.FF                                        [100%]
+
+================================== FAILURES ===================================
+E   AssertionError: assert [Event(kind=<...on_detail='')] == []
+      
+      Left contains one more item: Event(kind=<Kind.CRYPTOMINING: 'CRYPTOMINING'>, source='proc', detail={'pid': 999, 'exe': '/System/Library/CoreService...', correlated_with=[], cves=[], enrichment='none', risk=0.0, band='Low', breakdown={}, action='none', action_detail='')
+      Use -v to get more diff
+C:\Users\LENOVO\Downloads\cybershield-xdr (2)\cybershield-xdr\tests\test_host_macos_paths.py:25: AssertionError: assert [Event(kind=<...on_detail='')] == []
+E   AssertionError: assert [Event(kind=<...on_detail='')] == []
+      
+      Left contains one more item: Event(kind=<Kind.CRYPTOMINING: 'CRYPTOMINING'>, source='proc', detail={'pid': 999, 'exe': '/usr/bin/python3', 'smoothe...', correlated_with=[], cves=[], enrichment='none', risk=0.0, band='Low', breakdown={}, action='none', action_detail='')
+      Use -v to get more diff
+C:\Users\LENOVO\Downloads\cybershield-xdr (2)\cybershield-xdr\tests\test_host_macos_paths.py:32: AssertionError: assert [Event(kind=<...on_detail='')] == []
+E   AssertionError: assert [Event(kind=<...on_detail='')] == []
+      
+      Left contains one more item: Event(kind=<Kind.CRYPTOMINING: 'CRYPTOMINING'>, source='proc', detail={'pid': 999, 'exe': '/usr/sbin/mDNSResponder', '...', correlated_with=[], cves=[], enrichment='none', risk=0.0, band='Low', breakdown={}, action='none', action_detail='')
+      Use -v to get more diff
+C:\Users\LENOVO\Downloads\cybershield-xdr (2)\cybershield-xdr\tests\test_host_macos_paths.py:39: AssertionError: assert [Event(kind=<...on_detail='')] == []
+E   AssertionError: assert [Event(kind=<...on_detail='')] == []
+      
+      Left contains one more item: Event(kind=<Kind.CRYPTOMINING: 'CRYPTOMINING'>, source='proc', detail={'pid': 999, 'exe': '/usr/libexec/xpcproxy', 'sm...', correlated_with=[], cves=[], enrichment='none', risk=0.0, band='Low', breakdown={}, action='none', action_detail='')
+      Use -v to get more diff
+C:\Users\LENOVO\Downloads\cybershield-xdr (2)\cybershield-xdr\tests\test_host_macos_paths.py:46: AssertionError: assert [Event(kind=<...on_detail='')] == []
+E   AssertionError: assert [Event(kind=<...on_detail='')] == []
+      
+      Left contains one more item: Event(kind=<Kind.CRYPTOMINING: 'CRYPTOMINING'>, source='proc', detail={'pid': 999, 'exe': '/Library/Apple/usr/lib/some...', correlated_with=[], cves=[], enrichment='none', risk=0.0, band='Low', breakdown={}, action='none', action_detail='')
+      Use -v to get more diff
+C:\Users\LENOVO\Downloads\cybershield-xdr (2)\cybershield-xdr\tests\test_host_macos_paths.py:53: AssertionError: assert [Event(kind=<...on_detail='')] == []
+E   assert 403 == 200
+     +  where 403 = <WrapperTestResponse streamed [403 FORBIDDEN]>.status_code
+C:\Users\LENOVO\Downloads\cybershield-xdr (2)\cybershield-xdr\tests\test_session_login.py:60: assert 403 == 200
+E   TypeError: 'NoneType' object is not subscriptable
+C:\Users\LENOVO\Downloads\cybershield-xdr (2)\cybershield-xdr\tests\test_session_login.py:114: TypeError: 'NoneType' object is not subscriptable
+E   TypeError: 'NoneType' object is not subscriptable
+C:\Users\LENOVO\Downloads\cybershield-xdr (2)\cybershield-xdr\tests\test_session_login.py:163: TypeError: 'NoneType' object is not subscriptable
+=========================== short test summary info ===========================
+FAILED tests/test_host_macos_paths.py::test_macos_system_process_not_flagged
+FAILED tests/test_host_macos_paths.py::test_macos_usr_bin_not_flagged - Asser...
+FAILED tests/test_host_macos_paths.py::test_macos_usr_sbin_not_flagged - Asse...
+FAILED tests/test_host_macos_paths.py::test_macos_usr_libexec_not_flagged - A...
+FAILED tests/test_host_macos_paths.py::test_macos_library_apple_not_flagged
+FAILED tests/test_session_login.py::test_reused_code_fails - assert 403 == 200
+FAILED tests/test_session_login.py::test_logged_in_session_with_csrf_succeeds
+FAILED tests/test_session_login.py::test_wrong_csrf_with_valid_session_fails
+======================= 8 failed, 117 passed in 14.24s ========================
+

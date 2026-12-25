@@ -1,0 +1,13 @@
+﻿python : ImportError while loading conftest 
+'C:\Users\LENOVO\Downloads\cybershield-xdr 
+(2)\cybershield-xdr\tests\conftest.py'.
+At line:1 char:1
++ python -m pytest tests/test_session_login.py -v 2>&1 | Out-File -File ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (ImportError whi...s\conftest.py'. 
+   :String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+tests\conftest.py:4: in <module>
+    from config import Config
+E   ModuleNotFoundError: No module named 'config'

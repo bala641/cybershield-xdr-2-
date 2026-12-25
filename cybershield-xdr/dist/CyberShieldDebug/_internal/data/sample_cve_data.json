@@ -1,0 +1,23 @@
+{
+  "_note": "ILLUSTRATIVE OFFLINE DEMO DATA. CVE IDs are real, but the CVSS scores are approximate and the EPSS values are example figures, not current. Use --online-cve for real NVD/EPSS/KEV data. Do not report results from this file as measured vulnerability intelligence.",
+  "entries": [
+    {"vendor": "apache", "product": "http_server", "versions": ["2.4.49"],
+     "cves": [{"id": "CVE-2021-41773", "cvss": 7.5, "severity": "HIGH", "epss": 0.94, "kev": true,
+               "description": "Path traversal and file disclosure in Apache HTTP Server 2.4.49."}]},
+    {"vendor": "apache", "product": "http_server", "versions": ["2.4.50"],
+     "cves": [{"id": "CVE-2021-42013", "cvss": 9.8, "severity": "CRITICAL", "epss": 0.94, "kev": true,
+               "description": "Path traversal and remote code execution in Apache HTTP Server 2.4.50."}]},
+    {"vendor": "apache", "product": "log4j", "versions": ["2.14.1"],
+     "cves": [{"id": "CVE-2021-44228", "cvss": 10.0, "severity": "CRITICAL", "epss": 0.97, "kev": true,
+               "description": "Log4Shell: remote code execution via JNDI lookups in Apache Log4j2."}]},
+    {"vendor": "openbsd", "product": "openssh", "versions": ["7.4"],
+     "cves": [{"id": "CVE-2018-15473", "cvss": 5.3, "severity": "MEDIUM", "epss": 0.6, "kev": false,
+               "description": "Username enumeration in OpenSSH before 7.7."}]},
+    {"vendor": "nginx", "product": "nginx", "versions": ["1.18.0"],
+     "cves": [{"id": "CVE-2021-23017", "cvss": 7.7, "severity": "HIGH", "epss": 0.3, "kev": false,
+               "description": "Off-by-one in the nginx DNS resolver."}]},
+    {"vendor": "openssl", "product": "openssl", "versions": ["1.0.1f"],
+     "cves": [{"id": "CVE-2014-0160", "cvss": 7.5, "severity": "HIGH", "epss": 0.95, "kev": true,
+               "description": "Heartbleed: information disclosure in the OpenSSL TLS heartbeat extension."}]}
+  ]
+}

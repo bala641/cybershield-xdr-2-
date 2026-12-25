@@ -1,0 +1,6 @@
+{
+  "_note": "Optional. Map process names (without .exe) to the exact software and version running on THIS host so CVE matching is accurate. Remove the demo entries and add your own.",
+  "httpd": {"vendor": "apache", "product": "http_server", "version": "2.4.49"},
+  "sshd":  {"vendor": "openbsd", "product": "openssh", "version": "7.4"},
+  "nginx": {"vendor": "nginx", "product": "nginx", "version": "1.18.0"}
+}

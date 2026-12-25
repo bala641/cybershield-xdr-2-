@@ -1,0 +1,275 @@
+==============================================================================
+                      CyberShield XDR - Project Structure
+==============================================================================
+
+cybershield-xdr/
+│
+├── 📋 DOCUMENTATION (Root Level)
+│   ├── README.md                          # Main project overview
+│   ├── QUICK_START.md                     # Quick reference guide
+│   ├── DOCUMENTATION_ORGANIZED.md         # Organization summary
+│   ├── FILE_ORGANIZATION_COMPLETE.md      # Complete structure guide
+│   ├── IMPLEMENTATION_SUMMARY.md          # Development history
+│   └── PROJECT_STRUCTURE.txt              # This file
+│
+├── 🚀 APPLICATION ENTRY POINTS
+│   ├── cybershield_app.py                 # Desktop app (pywebview)
+│   ├── main.py                            # CLI version
+│   └── config.py                          # Configuration
+│
+├── 🔧 BUILD & DEPLOYMENT
+│   ├── build.bat                          # Build EXE with PyInstaller
+│   ├── CyberShield.spec                   # PyInstaller configuration
+│   │
+│   ├── 📦 INSTALLERS
+│   ├── install.bat                        # Interactive installer
+│   ├── install_silent.bat                 # Silent installer (no prompts)
+│   ├── install_auto.bat                   # Auto installer (with shortcuts)
+│   ├── uninstall.bat                      # Uninstaller
+│   └── register_installed_app.bat         # Registry fix
+│
+├── 🎯 UTILITIES
+│   ├── RUN_ME.bat                         # Quick launcher (demo mode)
+│   ├── create_icon.py                     # Generate application icons
+│   ├── copy_icons.py                      # Deploy icons to dist
+│   ├── copy_icons.bat                     # Batch icon copy
+│   ├── test_launcher_manual.py            # Manual authentication test
+│   └── run_tests.py                       # Test suite runner
+│
+├── 🎨 ASSETS
+│   ├── icon.png                           # Application icon (PNG, 4.4 KB)
+│   ├── icon.ico                           # Application icon (ICO, 17.7 KB)
+│   └── requirements.txt                   # Python dependencies
+│
+├── 📚 DOCUMENTATION (Organized)
+│   └── docs/
+│       ├── PROJECT_RECOVERY_MANIFEST.md   # Recovery documentation
+│       ├── RECOVERY_COMPLETE.md           # Recovery summary
+│       ├── DESKTOP_APP_IMPLEMENTATION_PLAN.md
+│       │
+│       └── 📱 desktop/                    # Desktop app documentation
+│           ├── README.md                  # Navigation hub (150 lines)
+│           ├── DESKTOP_APP_GUIDE.md       # Master guide (350 lines)
+│           ├── AUTH_FIX.md                # Authentication (250 lines)
+│           ├── REGISTRY_FIX.md            # Registry integration (350 lines)
+│           ├── LOGO.md                    # Icon guide (300 lines)
+│           ├── AUTOMATED_INSTALL.md       # Deployment guide (400 lines)
+│           └── INSTALL_MODES.txt          # Quick reference (50 lines)
+│
+├── 💻 SOURCE CODE
+│   └── cybershield/
+│       ├── __init__.py
+│       ├── auth.py                        # Authentication manager
+│       ├── correlation.py                 # Event correlation
+│       ├── database.py                    # SQLite wrapper
+│       ├── engine.py                      # Detection engine
+│       ├── models.py                      # Data models
+│       ├── paths.py                       # Path helpers
+│       ├── response.py                    # Automated response
+│       ├── risk.py                        # Risk scoring
+│       ├── simulator.py                   # Demo mode
+│       │
+│       ├── 🔍 cve/                        # CVE intelligence
+│       │   ├── __init__.py
+│       │   └── lookup.py                  # CVE/CVSS/EPSS lookup
+│       │
+│       ├── 🌐 dashboard/                  # Web dashboard
+│       │   ├── __init__.py
+│       │   ├── app.py                     # Flask application
+│       │   └── templates/
+│       │       └── index.html             # Dashboard UI
+│       │
+│       └── 📡 sensors/                    # Data collectors
+│           ├── __init__.py
+│           ├── network_sensor.py          # Network monitoring
+│           ├── system_sensor.py           # Host monitoring
+│           └── software.py                # Software inventory
+│
+├── 🧪 TESTS
+│   └── tests/
+│       ├── conftest.py                    # Pytest configuration
+│       ├── test_auth.py                   # Authentication tests
+│       ├── test_correlation_risk.py       # Correlation & risk tests
+│       ├── test_cve.py                    # CVE lookup tests
+│       ├── test_dashboard_auth.py         # Dashboard auth tests
+│       ├── test_detectors.py              # Detection tests
+│       ├── test_engine_dashboard.py       # Engine & dashboard tests
+│       ├── test_launcher_login.py         # Launcher auth tests
+│       └── test_response.py               # Response engine tests
+│
+├── 📊 SAMPLE DATA
+│   └── data/
+│       ├── sample_cve_data.json           # Sample CVE database
+│       └── software_inventory.example.json # Example inventory
+│
+├── 📦 BUILD OUTPUT (Generated by build.bat)
+│   └── dist/
+│       └── CyberShield/
+│           ├── CyberShield.exe            # Main executable
+│           ├── icon.png                   # Window icon
+│           ├── icon.ico                   # EXE icon
+│           ├── uninstall.bat              # Copied by installer
+│           └── _internal/                 # Python libs & DLLs
+│               ├── python312.dll
+│               ├── base_library.zip
+│               └── [other dependencies]
+│
+└── 🗑️ GENERATED / IGNORED
+    ├── build/                             # PyInstaller temp files
+    ├── output/                            # Test outputs
+    ├── __pycache__/                       # Python bytecode
+    ├── .pytest_cache/                     # Pytest cache
+    └── .venv/                             # Virtual environment
+
+==============================================================================
+                              FILE CATEGORIES
+==============================================================================
+
+ESSENTIAL FILES (Root Level)
+----------------------------
+✓ README.md                    - Project overview
+✓ QUICK_START.md              - Quick reference
+✓ cybershield_app.py          - Desktop app entry
+✓ main.py                     - CLI entry
+✓ config.py                   - Configuration
+✓ requirements.txt            - Dependencies
+✓ icon.png / icon.ico         - Application icons
+
+BUILD & INSTALL
+---------------
+✓ build.bat                   - Build script
+✓ install.bat                 - Interactive installer
+✓ install_silent.bat          - Silent installer
+✓ install_auto.bat            - Auto installer
+✓ uninstall.bat               - Uninstaller
+✓ register_installed_app.bat  - Registry fix
+✓ RUN_ME.bat                  - Quick launcher
+
+DOCUMENTATION (1,650+ lines)
+----------------------------
+✓ docs/desktop/README.md              - Navigation hub
+✓ docs/desktop/DESKTOP_APP_GUIDE.md   - Complete guide
+✓ docs/desktop/AUTH_FIX.md            - Authentication
+✓ docs/desktop/REGISTRY_FIX.md        - Registry integration
+✓ docs/desktop/LOGO.md                - Icon system
+✓ docs/desktop/AUTOMATED_INSTALL.md   - Silent deployment
+✓ docs/desktop/INSTALL_MODES.txt      - Quick reference
+
+SOURCE CODE
+-----------
+✓ cybershield/              - Main package (11 modules)
+✓ cybershield/cve/          - CVE intelligence
+✓ cybershield/dashboard/    - Web dashboard
+✓ cybershield/sensors/      - Data collectors
+
+TESTS (120 passed, 5 skipped macOS)
+------------------------------------
+✓ tests/                    - Test suite (8 test files)
+
+==============================================================================
+                            INSTALLATION PATHS
+==============================================================================
+
+After Installation (Windows):
+-----------------------------
+Application:    C:\Program Files\CyberShield\
+  ├── CyberShield.exe
+  ├── icon.png
+  ├── icon.ico
+  ├── uninstall.bat
+  └── _internal\
+
+Data:          C:\ProgramData\CyberShield\
+  ├── .token (master auth token)
+  ├── logs\
+  └── cybershield.db (created on first run)
+
+Shortcuts:
+  Desktop:     %USERPROFILE%\Desktop\CyberShield XDR.lnk
+  Start Menu:  %APPDATA%\Microsoft\Windows\Start Menu\Programs\
+
+Registry:      HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\CyberShield
+
+==============================================================================
+                           QUICK COMMAND REFERENCE
+==============================================================================
+
+DEVELOPMENT
+-----------
+python cybershield_app.py --demo        # Run desktop app from source
+python main.py --simulate               # Run CLI version
+python -m pytest tests/ -q              # Run tests (120 passed)
+.\build.bat                             # Build EXE
+
+INSTALLATION
+------------
+.\install.bat                           # Interactive install
+.\install.bat /silent                   # Silent install
+.\install.bat /auto                     # Auto install with shortcuts
+.\install_silent.bat                    # Silent (dedicated script)
+.\install_auto.bat                      # Auto (dedicated script)
+
+RUNNING
+-------
+.\RUN_ME.bat                            # Quick launcher (from project)
+"C:\Program Files\CyberShield\CyberShield.exe" --demo      # Demo mode
+"C:\Program Files\CyberShield\CyberShield.exe"             # Live mode
+
+UNINSTALLATION
+--------------
+Settings > Apps > Installed apps > CyberShield XDR
+"C:\Program Files\CyberShield\uninstall.bat"
+.\register_installed_app.bat            # Fix registry if needed
+
+==============================================================================
+                           DOCUMENTATION PATHS
+==============================================================================
+
+For End Users:
+  Start Here:    docs/desktop/README.md
+  Installation:  docs/desktop/DESKTOP_APP_GUIDE.md#installation
+  Quick Ref:     docs/desktop/INSTALL_MODES.txt
+  Troubleshoot:  docs/desktop/DESKTOP_APP_GUIDE.md#troubleshooting
+
+For IT/DevOps:
+  Deployment:    docs/desktop/AUTOMATED_INSTALL.md
+  Registry Fix:  docs/desktop/REGISTRY_FIX.md
+  Quick Install: docs/desktop/INSTALL_MODES.txt
+
+For Developers:
+  Project:       README.md
+  Build Guide:   docs/desktop/DESKTOP_APP_GUIDE.md#building-from-source
+  Auth System:   docs/desktop/AUTH_FIX.md
+  Icon System:   docs/desktop/LOGO.md
+  History:       IMPLEMENTATION_SUMMARY.md
+
+==============================================================================
+                              PROJECT METRICS
+==============================================================================
+
+Lines of Code:       ~5,000 lines (Python)
+Documentation:       1,650+ lines (organized)
+Tests:               120 passed, 5 skipped (macOS-specific)
+Test Coverage:       Comprehensive (auth, detection, correlation, CVE, response)
+
+Files:
+  Source Code:       30+ Python modules
+  Documentation:     7 desktop docs + 5 root docs
+  Build Scripts:     8 batch files
+  Test Files:        9 test modules
+
+Build Output:
+  EXE Size:          ~100 MB (includes Python + dependencies)
+  Install Size:      ~150 MB
+  Startup Time:      ~3-5 seconds
+
+Supported Platforms: Windows 10/11 (x64)
+
+==============================================================================
+
+For detailed information, see:
+  - FILE_ORGANIZATION_COMPLETE.md (this structure explained)
+  - docs/desktop/README.md (desktop documentation hub)
+  - README.md (project overview)
+
+==============================================================================

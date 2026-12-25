@@ -1,0 +1,116 @@
+==============================================================================
+                    ⚠️ BUILD REQUIRED BEFORE INSTALL ⚠️
+==============================================================================
+
+You're seeing the error:
+  "ERROR: Built application not found"
+  "Please run build.bat first to create the EXE"
+
+This means you need to BUILD the application before you can INSTALL it.
+
+==============================================================================
+                              STEPS TO FOLLOW
+==============================================================================
+
+STEP 1: BUILD THE APPLICATION
+==============================
+Open Command Prompt in this directory and run:
+
+    build.bat
+
+This will:
+  - Create the executable from Python source code
+  - Package all dependencies
+  - Create dist\CyberShield\CyberShield.exe
+  - Takes about 2-3 minutes
+
+Wait for: "BUILD SUCCESSFUL" message
+
+
+STEP 2: INSTALL THE APPLICATION
+================================
+After build completes, run:
+
+    install.bat
+
+This will:
+  - Copy files to C:\Program Files\CyberShield\
+  - Create shortcuts
+  - Register in Windows
+
+
+STEP 3: RUN THE APPLICATION
+============================
+Launch from:
+  - Desktop shortcut, OR
+  - Start Menu, OR
+  - Run: "C:\Program Files\CyberShield\CyberShield.exe" --demo
+
+==============================================================================
+                           WHAT EACH STEP DOES
+==============================================================================
+
+BUILD.BAT:
+  Input:  Python source code (cybershield_app.py + modules)
+  Output: Windows executable (dist\CyberShield\CyberShield.exe)
+  Time:   2-3 minutes
+  Needs:  Python, PyInstaller installed
+
+INSTALL.BAT:
+  Input:  Built executable (dist\CyberShield\CyberShield.exe)
+  Output: Installed application in Program Files
+  Time:   30 seconds
+  Needs:  Administrator rights
+
+==============================================================================
+                              QUICK COMMANDS
+==============================================================================
+
+# 1. Build (from project directory)
+build.bat
+
+# 2. Install (after build completes)
+install.bat
+
+# 3. Run
+# Use Desktop shortcut or:
+cd "C:\Program Files\CyberShield"
+CyberShield.exe --demo
+
+==============================================================================
+                           ALTERNATIVE: RUN WITHOUT INSTALL
+==============================================================================
+
+If you just want to test without installing:
+
+1. Run: build.bat
+2. Wait for "BUILD SUCCESSFUL"
+3. Run: RUN_ME.bat
+
+This runs the app directly from dist\CyberShield\ without installing.
+
+==============================================================================
+                              TROUBLESHOOTING
+==============================================================================
+
+"Python not found":
+  → Install Python 3.11 or 3.12
+  → Add Python to PATH
+
+"PyInstaller not found":
+  → Run: pip install -r requirements.txt
+
+Build takes too long:
+  → This is normal (2-3 minutes)
+  → PyInstaller needs to package everything
+
+Build fails:
+  → Check you have all dependencies: pip install -r requirements.txt
+  → Make sure Python 3.11+ is installed
+  → Check error messages in console
+
+==============================================================================
+
+CURRENT STATUS: ❌ Not built yet - Run build.bat first!
+
+==============================================================================

@@ -1,0 +1,75 @@
+==============================================================================
+CyberShield XDR - Installation Modes Quick Reference
+==============================================================================
+
+INTERACTIVE MODE (asks questions)
+=================================
+Command:  install.bat
+Prompts:  Yes
+Best for: Manual user installation
+
+SILENT MODE (no prompts, Start Menu only)
+==========================================
+Commands: install.bat /silent
+          install.bat /S
+          install_silent.bat
+
+Prompts:  No
+Shortcuts: Start Menu only (no desktop)
+Best for: Enterprise deployment, scripts
+
+AUTO MODE (no prompts, all shortcuts)
+======================================
+Commands: install.bat /auto
+          install_auto.bat
+
+Prompts:  No
+Shortcuts: Desktop + Start Menu
+Best for: Automated setup with full experience
+
+==============================================================================
+
+USAGE EXAMPLES:
+
+# Interactive (default)
+install.bat
+
+# Silent deployment
+install.bat /silent
+
+# Full automated with desktop shortcut
+install.bat /auto
+
+# Using dedicated scripts
+install_silent.bat    # Silent mode
+install_auto.bat      # Auto mode
+
+==============================================================================
+
+WHAT EACH MODE DOES:
+
+Interactive:
+  ✓ Asks about Npcap
+  ✓ Asks about desktop shortcut
+  ✓ Asks to launch app
+  ✓ Pauses at end
+
+Silent:
+  - No prompts
+  - Start Menu shortcut only
+  - No desktop shortcut
+  - No auto-launch
+  - No pause
+
+Auto:
+  - No prompts
+  - Start Menu shortcut
+  - Desktop shortcut
+  - No auto-launch
+  - No pause
+
+==============================================================================
+
+For detailed documentation see: docs/desktop/AUTOMATED_INSTALL.md
+
+==============================================================================

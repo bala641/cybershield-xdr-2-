@@ -1,0 +1,205 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.12.4, pytest-9.2.0, pluggy-1.7.0 -- C:\Program Files\Python312\python.exe
+cachedir: .pytest_cache
+rootdir: C:\Users\LENOVO\Downloads\cybershield-xdr (2)\cybershield-xdr
+collecting ... collected 125 items
+
+tests/test_async_enrichment.py::test_event_persisted_before_enrichment_completes PASSED [  0%]
+tests/test_async_enrichment.py::test_enrichment_updates_event_after_completion PASSED [  1%]
+tests/test_auth.py::test_sign_verify_roundtrip PASSED                    [  2%]
+tests/test_auth.py::test_verify_rejects_wrong_token PASSED               [  3%]
+tests/test_auth.py::test_verify_rejects_tampered_payload PASSED          [  4%]
+tests/test_auth.py::test_generate_saves_to_file PASSED                   [  4%]
+tests/test_auth.py::test_load_reads_file PASSED                          [  5%]
+tests/test_auth.py::test_one_time_link_contains_expected_params PASSED   [  6%]
+tests/test_auth.py::test_one_time_link_sig_is_verifiable PASSED          [  7%]
+tests/test_auth.py::test_one_time_link_different_nonces_each_call PASSED [  8%]
+tests/test_correlation_risk.py::test_cross_domain_pair_is_critical_and_linked PASSED [  8%]
+tests/test_correlation_risk.py::test_same_domain_does_not_corroborate PASSED [  9%]
+tests/test_correlation_risk.py::test_outside_tau_stays_medium PASSED     [ 10%]
+tests/test_correlation_risk.py::test_score_formula PASSED                [ 11%]
+tests/test_correlation_risk.py::test_worst_cve_wins PASSED               [ 12%]
+tests/test_correlation_risk.py::test_bands PASSED                        [ 12%]
+tests/test_correlation_risk.py::test_degraded_modes PASSED               [ 13%]
+tests/test_cve.py::test_cvss_prefers_v31_over_v2 PASSED                  [ 14%]
+tests/test_cve.py::test_online_lookup_merges_nvd_epss_kev_and_caches PASSED [ 15%]
+tests/test_cve.py::test_cache_expires_after_ttl PASSED                   [ 16%]
+tests/test_cve.py::test_api_failure_degrades_gracefully PASSED           [ 16%]
+tests/test_cve.py::test_rate_limit_spacing_without_key PASSED            [ 17%]
+tests/test_cve.py::test_nvd_key_raises_the_rate PASSED                   [ 18%]
+tests/test_cve.py::test_offline_sample PASSED                            [ 19%]
+tests/test_cve.py::test_lookup_cached_returns_empty_when_no_cache PASSED [ 20%]
+tests/test_cve.py::test_lookup_cached_returns_data_after_warm_cache PASSED [ 20%]
+tests/test_cve.py::test_lookup_cached_offline_is_nonblocking PASSED      [ 21%]
+tests/test_dashboard_auth.py::test_missing_token_file_denies_request PASSED [ 22%]
+tests/test_dashboard_auth.py::test_wrong_token_denied PASSED             [ 23%]
+tests/test_dashboard_auth.py::test_missing_csrf_token_denied PASSED      [ 24%]
+tests/test_dashboard_auth.py::test_wrong_csrf_token_denied PASSED        [ 24%]
+tests/test_dashboard_auth.py::test_valid_auth_and_csrf_allowed PASSED    [ 25%]
+tests/test_detectors.py::test_port_scan_detected PASSED                  [ 26%]
+tests/test_detectors.py::test_few_ports_is_benign PASSED                 [ 27%]
+tests/test_detectors.py::test_scan_spread_beyond_window_is_not_a_scan PASSED [ 28%]
+tests/test_detectors.py::test_flood_detected_and_deduplicated PASSED     [ 28%]
+tests/test_detectors.py::test_malicious_process_and_allowlist PASSED     [ 29%]
+tests/test_detectors.py::test_cpu_requires_sustained_load PASSED         [ 30%]
+tests/test_detectors.py::test_sustained_cpu_detected PASSED              [ 31%]
+tests/test_detectors.py::test_software_resolution_needs_a_version PASSED [ 32%]
+tests/test_detectors.py::test_local_addresses_include_loopback PASSED    [ 32%]
+tests/test_detectors.py::test_windows_idle_process_is_not_cryptomining PASSED [ 33%]
+tests/test_detectors.py::test_defender_and_virtualbox_are_allowlisted PASSED [ 34%]
+tests/test_detectors.py::test_allowlist_ignores_spaces_in_names PASSED   [ 35%]
+tests/test_detectors.py::test_cpu_rule_skips_system_folders_but_not_user_folders PASSED [ 36%]
+tests/test_detectors.py::test_blocklist_name_is_flagged_even_in_a_system_folder PASSED [ 36%]
+tests/test_detectors.py::test_allowlist_name_in_trusted_path_is_suppressed PASSED [ 37%]
+tests/test_detectors.py::test_allowlist_name_in_untrusted_path_is_flagged PASSED [ 38%]
+tests/test_detectors.py::test_allowlist_python_in_program_files_is_suppressed PASSED [ 39%]
+tests/test_detectors.py::test_allowlist_python_in_temp_is_flagged PASSED [ 40%]
+tests/test_detectors.py::test_connection_tracker_prune_removes_old_entries PASSED [ 40%]
+tests/test_engine_dashboard.py::test_multistage_attack_is_corroborated_enriched_and_logged PASSED [ 41%]
+tests/test_engine_dashboard.py::test_noise_produces_no_events PASSED     [ 42%]
+tests/test_engine_dashboard.py::test_every_scenario_detected PASSED      [ 43%]
+tests/test_engine_dashboard.py::test_dashboard_api PASSED                [ 44%]
+tests/test_engine_dashboard.py::test_simulation_endpoint_forbidden_in_live_mode PASSED [ 44%]
+tests/test_engine_dashboard.py::test_pause_stops_processing PASSED       [ 45%]
+tests/test_engine_dashboard.py::test_resume_restores_processing PASSED   [ 46%]
+tests/test_engine_dashboard.py::test_status_includes_paused_flag PASSED  [ 47%]
+tests/test_engine_dashboard.py::test_unblock_endpoint PASSED             [ 48%]
+tests/test_engine_dashboard.py::test_simulate_endpoint_forbidden_outside_demo PASSED [ 48%]
+tests/test_engine_dashboard.py::test_status_scenarios_only_in_demo PASSED [ 49%]
+tests/test_host_macos_paths.py::test_macos_system_process_not_flagged FAILED [ 50%]
+tests/test_host_macos_paths.py::test_macos_usr_bin_not_flagged FAILED    [ 51%]
+tests/test_host_macos_paths.py::test_macos_usr_sbin_not_flagged FAILED   [ 52%]
+tests/test_host_macos_paths.py::test_macos_usr_libexec_not_flagged FAILED [ 52%]
+tests/test_host_macos_paths.py::test_macos_library_apple_not_flagged FAILED [ 53%]
+tests/test_host_macos_paths.py::test_macos_applications_IS_flagged PASSED [ 54%]
+tests/test_host_macos_paths.py::test_windows_trusted_path_regression PASSED [ 55%]
+tests/test_network_reply_filter.py::test_matching_outbound_record_is_reply PASSED [ 56%]
+tests/test_network_reply_filter.py::test_no_outbound_record_not_reply PASSED [ 56%]
+tests/test_network_reply_filter.py::test_wrong_remote_port_not_reply PASSED [ 57%]
+tests/test_network_reply_filter.py::test_wrong_remote_ip_not_reply PASSED [ 58%]
+tests/test_network_reply_filter.py::test_wrong_proto_not_reply PASSED    [ 59%]
+tests/test_network_reply_filter.py::test_prune_removes_old_entries PASSED [ 60%]
+tests/test_network_reply_filter.py::test_prune_keeps_fresh_entries PASSED [ 60%]
+tests/test_network_reply_filter.py::test_dns_replies_with_matching_records_not_port_scan PASSED [ 61%]
+tests/test_network_reply_filter.py::test_inbound_port53_without_record_triggers_scan PASSED [ 62%]
+tests/test_network_reply_filter.py::test_established_replies_not_counted_as_flood PASSED [ 63%]
+tests/test_network_reply_filter.py::test_unsolicited_flood_still_detected PASSED [ 64%]
+tests/test_network_reply_filter.py::test_quic_reply_suppressed PASSED    [ 64%]
+tests/test_network_reply_filter.py::test_source_port_alone_never_suppresses PASSED [ 65%]
+tests/test_notify.py::test_should_alert_correlated_pair PASSED           [ 66%]
+tests/test_notify.py::test_should_alert_critical_band_uncorrelated PASSED [ 67%]
+tests/test_notify.py::test_should_not_alert_medium_uncorrelated PASSED   [ 68%]
+tests/test_notify.py::test_should_not_alert_malicious_proc_alone PASSED  [ 68%]
+tests/test_notify.py::test_should_not_alert_port_scan_high_uncorrelated PASSED [ 69%]
+tests/test_notify.py::test_no_double_alert_same_incident PASSED          [ 70%]
+tests/test_notify.py::test_always_allow_adds_to_db PASSED                [ 71%]
+tests/test_notify.py::test_always_allow_survives_restart PASSED          [ 72%]
+tests/test_notify.py::test_confirm_action_dry_run_says_no_change PASSED  [ 72%]
+tests/test_paths.py::test_data_dir_contains_cybershield_on_windows PASSED [ 73%]
+tests/test_paths.py::test_data_dir_is_under_library_on_macos PASSED      [ 74%]
+tests/test_paths.py::test_db_path_under_data_dir PASSED                  [ 75%]
+tests/test_paths.py::test_log_dir_under_data_dir PASSED                  [ 76%]
+tests/test_paths.py::test_token_path_under_data_dir PASSED               [ 76%]
+tests/test_paths.py::test_ensure_dirs_creates_directories PASSED         [ 77%]
+tests/test_paths.py::test_ensure_dirs_idempotent PASSED                  [ 78%]
+tests/test_paths.py::test_config_fixture_override_survives PASSED        [ 79%]
+tests/test_paths.py::test_config_default_db_path_is_under_programdata PASSED [ 80%]
+tests/test_paths.py::test_config_explicit_db_path_not_overridden PASSED  [ 80%]
+tests/test_paths.py::test_path_allowlist_roundtrip PASSED                [ 81%]
+tests/test_paths.py::test_path_allowlist_idempotent PASSED               [ 82%]
+tests/test_paths.py::test_alerted_incidents_roundtrip PASSED             [ 83%]
+tests/test_paths.py::test_alerted_incidents_idempotent PASSED            [ 84%]
+tests/test_response.py::test_below_threshold_only_logs PASSED            [ 84%]
+tests/test_response.py::test_allowlist_wins_over_high_risk PASSED        [ 85%]
+tests/test_response.py::test_respond_queues_pending_confirmation_not_executes PASSED [ 86%]
+tests/test_response.py::test_cryptomining_never_queued PASSED            [ 87%]
+tests/test_response.py::test_dry_run_never_executes PASSED               [ 88%]
+tests/test_response.py::test_block_command_linux_and_windows PASSED      [ 88%]
+tests/test_response.py::test_invalid_and_local_ips_refused PASSED        [ 89%]
+tests/test_response.py::test_command_failure_is_reported_not_hidden PASSED [ 90%]
+tests/test_response.py::test_duplicate_block_is_not_repeated PASSED      [ 91%]
+tests/test_response.py::test_never_terminates_itself_or_parent PASSED    [ 92%]
+tests/test_response.py::test_terminate_refuses_when_pid_was_reused PASSED [ 92%]
+tests/test_response.py::test_terminate_real_process_when_name_matches PASSED [ 93%]
+tests/test_response.py::test_block_command_macos PASSED                  [ 94%]
+tests/test_response.py::test_unblock_command_macos PASSED                [ 95%]
+tests/test_response.py::test_unsupported_platform_returns_none PASSED    [ 96%]
+tests/test_session_login.py::test_no_login_gets_403 PASSED               [ 96%]
+tests/test_session_login.py::test_reused_code_fails PASSED               [ 97%]
+tests/test_session_login.py::test_expired_code_fails PASSED              [ 98%]
+tests/test_session_login.py::test_logged_in_session_with_csrf_succeeds PASSED [ 99%]
+tests/test_session_login.py::test_wrong_csrf_with_valid_session_fails PASSED [100%]
+
+================================== FAILURES ===================================
+____________________ test_macos_system_process_not_flagged ____________________
+tests\test_host_macos_paths.py:25: in test_macos_system_process_not_flagged
+    assert evs == []
+E   AssertionError: assert [Event(kind=<...on_detail='')] == []
+E     
+E     Left contains one more item: Event(kind=<Kind.CRYPTOMINING: 'CRYPTOMINING'>, source='proc', detail={'pid': 999, 'exe': '/System/Library/CoreService...', correlated_with=[], cves=[], enrichment='none', risk=0.0, band='Low', breakdown={}, action='none', action_detail='')
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E     - []
+E     + [
+E     +     Event(...
+E     
+E     ...Full output truncated, use '-vv' to show
+_______________________ test_macos_usr_bin_not_flagged ________________________
+tests\test_host_macos_paths.py:32: in test_macos_usr_bin_not_flagged
+    assert evs == []
+E   AssertionError: assert [Event(kind=<...on_detail='')] == []
+E     
+E     Left contains one more item: Event(kind=<Kind.CRYPTOMINING: 'CRYPTOMINING'>, source='proc', detail={'pid': 999, 'exe': '/usr/bin/python3', 'smoothe...', correlated_with=[], cves=[], enrichment='none', risk=0.0, band='Low', breakdown={}, action='none', action_detail='')
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E     - []
+E     + [
+E     +     Event(...
+E     
+E     ...Full output truncated, use '-vv' to show
+_______________________ test_macos_usr_sbin_not_flagged _______________________
+tests\test_host_macos_paths.py:39: in test_macos_usr_sbin_not_flagged
+    assert evs == []
+E   AssertionError: assert [Event(kind=<...on_detail='')] == []
+E     
+E     Left contains one more item: Event(kind=<Kind.CRYPTOMINING: 'CRYPTOMINING'>, source='proc', detail={'pid': 999, 'exe': '/usr/sbin/mDNSResponder', '...', correlated_with=[], cves=[], enrichment='none', risk=0.0, band='Low', breakdown={}, action='none', action_detail='')
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E     - []
+E     + [
+E     +     Event(...
+E     
+E     ...Full output truncated, use '-vv' to show
+_____________________ test_macos_usr_libexec_not_flagged ______________________
+tests\test_host_macos_paths.py:46: in test_macos_usr_libexec_not_flagged
+    assert evs == []
+E   AssertionError: assert [Event(kind=<...on_detail='')] == []
+E     
+E     Left contains one more item: Event(kind=<Kind.CRYPTOMINING: 'CRYPTOMINING'>, source='proc', detail={'pid': 999, 'exe': '/usr/libexec/xpcproxy', 'sm...', correlated_with=[], cves=[], enrichment='none', risk=0.0, band='Low', breakdown={}, action='none', action_detail='')
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E     - []
+E     + [
+E     +     Event(...
+E     
+E     ...Full output truncated, use '-vv' to show
+____________________ test_macos_library_apple_not_flagged _____________________
+tests\test_host_macos_paths.py:53: in test_macos_library_apple_not_flagged
+    assert evs == []
+E   AssertionError: assert [Event(kind=<...on_detail='')] == []
+E     
+E     Left contains one more item: Event(kind=<Kind.CRYPTOMINING: 'CRYPTOMINING'>, source='proc', detail={'pid': 999, 'exe': '/Library/Apple/usr/lib/some...', correlated_with=[], cves=[], enrichment='none', risk=0.0, band='Low', breakdown={}, action='none', action_detail='')
+E     
+E     Full diff: (-: missing in left side, +: extra in left side)
+E     - []
+E     + [
+E     +     Event(...
+E     
+E     ...Full output truncated, use '-vv' to show
+=========================== short test summary info ===========================
+FAILED tests/test_host_macos_paths.py::test_macos_system_process_not_flagged
+FAILED tests/test_host_macos_paths.py::test_macos_usr_bin_not_flagged - Asser...
+FAILED tests/test_host_macos_paths.py::test_macos_usr_sbin_not_flagged - Asse...
+FAILED tests/test_host_macos_paths.py::test_macos_usr_libexec_not_flagged - A...
+FAILED tests/test_host_macos_paths.py::test_macos_library_apple_not_flagged
+======================= 5 failed, 120 passed in 14.97s ========================
