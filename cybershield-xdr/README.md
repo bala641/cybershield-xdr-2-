@@ -9,11 +9,11 @@ Mentor: Berlin Magthalin R.
 
 ---
 
-## 🖥️ Windows Desktop Application
+##  Windows Desktop Application
 
 **NEW:** CyberShield XDR is now available as a standalone Windows desktop application!
 
-### 🎯 ONE-STEP INSTALLATION
+###  ONE-STEP INSTALLATION
 
 ```batch
 # Right-click and "Run as administrator":
@@ -32,7 +32,7 @@ install.bat
 
 ---
 
-### 📦 Installation Modes
+###  Installation Modes
 
 The single installer supports multiple modes:
 
@@ -49,7 +49,7 @@ The single installer supports multiple modes:
 - ✅ Professional installer with Windows integration
 - ✅ Demo mode for safe testing
 
-**📖 Complete Desktop Documentation:** See [`docs/desktop/`](docs/desktop/README.md)
+** Complete Desktop Documentation:** See [`docs/desktop/`](docs/desktop/README.md)
 
 **Quick Links:**
 - [Installation Guide](docs/desktop/DESKTOP_APP_GUIDE.md#installation)
@@ -59,7 +59,7 @@ The single installer supports multiple modes:
 
 ---
 
-## 🚀 CLI/Development Quick Start
+##  CLI/Development Quick Start
 
 ```bash
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
